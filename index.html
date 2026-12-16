@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <title>Site Multifonction</title>
+
+    <meta name="description" content="Site multifonction avec outils pratiques, compteurs, et bien d'autres.Amusez vous bien !">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101327">
+  <title>Site Multifonction | Décomptes, Roues et Outils</title>
+  
+    <meta name="description" content="Des outils simples. De grandes possibilités. Décompte, roue de la fortune et outils personnalisés.">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="supabase-client.js" defer></script>
+  <script src="preferences.js" defer></script>
+<script>
+document.addEventListener('keydown', function(event) {
+    if (event.ctrlKey && event.altKey && event.key.toLowerCase() === 'd') {
+        window.location.href = 'data.html';
+    }
+});
+</script>
+
+</head>
+<body>
+  <header class="topbar"><div class="topbar-main">
+  <a class="brand" href="index.html" aria-label="Studio — accueil"><span class="brand-mark">✦</span><span>STUDIO<span class="brand-light"> / MES OUTILS</span></span></a>
+  <div class="topbar-actions" aria-label="Raccourcis">
+    <a class="icon-link" href="nouveautes.html" aria-label="Nouveautés" title="Nouveautés"><span aria-hidden="true">☆</span></a>
+    <a class="icon-link" href="data.html" aria-label="Installer l'application" title="Installer l'application"><span aria-hidden="true">↓</span></a>
+    <a class="icon-link" href="parametres.html" aria-label="Paramètres" title="Paramètres"><span aria-hidden="true">⚙</span></a>
+    <a class="icon-link profile-link" href="connexion.html" aria-label="Mon compte" title="Mon compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.7-4.1 3.2-6.2 7.5-6.2s6.8 2.1 7.5 6.2"></path></svg></a>
+  </div>
+</div>
+<nav class="main-tabs" aria-label="Navigation principale">
+  <a class="nav-link active" href="index.html" aria-current="page">Accueil</a>
+  <a class="nav-link" href="compte.html">Décompte</a>
+  <a class="nav-link" href="roue.html">Roue</a>
+  <a class="nav-link" href="outils.html">Outils</a>
+</nav></header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> TON ESPACE PERSONNEL</div>
+      <h1>Des outils simples.<br><span class="gradient-text">De grandes possibilités.</span></h1>
+      <p class="hero-copy">Retrouve tes outils personnalisés dans un espace élégant, rapide et facile à utiliser.</p>
+      <div class="hero-actions"><a class="button primary" href="roue.html">Essayer la roue <span>↗</span></a><a class="text-link" href="compte.html">Créer un décompte →</a></div>
+    </section>
+    <section class="section-heading"><div><div class="eyebrow">À TA DISPOSITION</div><h2>Tous tes outils</h2></div><span class="muted small">14 outils disponibles</span></section>
+    <section class="tool-grid">
+      <a class="tool-card" href="compte.html"><div class="card-top"><span class="tool-icon purple">◷</span><span class="card-arrow">↗</span></div><div class="card-tag">TEMPS & ORGANISATION</div><h3>Décompte</h3><p>Compte les jours, heures, minutes et secondes avant un événement.</p><span class="card-cta">Ouvrir le décompte →</span></a>
+      <a class="tool-card" href="roue.html"><div class="card-top"><span class="tool-icon orange">◉</span><span class="card-arrow">↗</span></div><div class="card-tag">HASARD & DÉCISIONS</div><h3>Roue de la fortune</h3><p>Modifie les choix, les couleurs, les informations et les probabilités.</p><span class="card-cta">Ouvrir la roue →</span></a>
+      <a class="tool-card" href="calculatrice.html"><div class="card-top"><span class="tool-icon purple">＋</span><span class="card-arrow">↗</span></div><div class="card-tag">CALCULS</div><h3>Calculatrice</h3><p>Effectue tes calculs rapidement.</p><span class="card-cta">Ouvrir →</span></a>
+      <a class="tool-card" href="chronometre.html"><div class="card-top"><span class="tool-icon orange">◷</span><span class="card-arrow">↗</span></div><div class="card-tag">TEMPS</div><h3>Chronomètre & minuteur</h3><p>Mesure le temps ou lance une durée.</p><span class="card-cta">Ouvrir →</span></a>
+      <a class="tool-card" href="aleatoire.html"><div class="card-top"><span class="tool-icon purple">✦</span><span class="card-arrow">↗</span></div><div class="card-tag">HASARD</div><h3>Générateur aléatoire</h3><p>Tire un choix ou un nombre.</p><span class="card-cta">Ouvrir →</span></a>
+      <a class="tool-card" href="bloc-notes.html"><div class="card-top"><span class="tool-icon purple">▤</span><span class="card-arrow">↗</span></div><div class="card-tag">ÉCRITURE</div><h3>Bloc-notes</h3><p>Écris et synchronise tes notes.</p><span class="card-cta">Ouvrir →</span></a>
+      <a class="tool-card" href="convertisseur.html"><div class="card-top"><span class="tool-icon orange">⇄</span><span class="card-arrow">↗</span></div><div class="card-tag">MESURES</div><h3>Convertisseur</h3><p>Convertis les unités et températures.</p><span class="card-cta">Ouvrir →</span></a>
+      <a class="tool-card" href="couleurs.html"><div class="card-top"><span class="tool-icon purple">◉</span><span class="card-arrow">↗</span></div><div class="card-tag">CRÉATION</div><h3>Générateur de couleurs</h3><p>Crée et copie des palettes.</p><span class="card-cta">Ouvrir →</span></a>
+      <a class="tool-card" href="mots-de-passe.html"><div class="card-top"><span class="tool-icon orange">⌑</span><span class="card-arrow">↗</span></div><div class="card-tag">SÉCURITÉ</div><h3>Générateur de mots de passe</h3><p>Crée des mots de passe personnalisés.</p><span class="card-cta">Ouvrir →</span></a>
+      <a class="tool-card" href="qr-code.html"><div class="card-top"><span class="tool-icon purple">▦</span><span class="card-arrow">↗</span></div><div class="card-tag">PARTAGE</div><h3>Générateur de QR codes</h3><p>Crée un QR code depuis un lien ou un texte.</p><span class="card-cta">Ouvrir →</span></a>
+      <a class="tool-card" href="liste-taches.html"><div class="card-top"><span class="tool-icon orange">☑</span><span class="card-arrow">↗</span></div><div class="card-tag">ORGANISATION</div><h3>Liste de tâches</h3><p>Organise ce que tu dois faire.</p><span class="card-cta">Ouvrir →</span></a>
+      <a class="tool-card" href="agenda.html"><div class="card-top"><span class="tool-icon purple">▦</span><span class="card-arrow">↗</span></div><div class="card-tag">PLANNING</div><h3>Agenda</h3><p>Note tes rendez-vous et événements.</p><span class="card-cta">Ouvrir →</span></a>
+      <a class="tool-card" href="compteur-texte.html"><div class="card-top"><span class="tool-icon orange">¶</span><span class="card-arrow">↗</span></div><div class="card-tag">TEXTE</div><h3>Compteur de texte</h3><p>Compte mots, caractères et lignes.</p><span class="card-cta">Ouvrir →</span></a>
+      <a class="tool-card" href="des.html"><div class="card-top"><span class="tool-icon purple">⚄</span><span class="card-arrow">↗</span></div><div class="card-tag">JEU</div><h3>Lancer de dés</h3><p>Lance jusqu'à six dés virtuels.</p><span class="card-cta">Ouvrir →</span></a>
+    </section>
+<p class="feedback-shortcut"><a href="commentaires.html">Donner mon avis ↗</a></p>
+    <footer class="footer">
+    <span>© 2026 STUDIO — MES OUTILS</span>
+    <a href="conditions.html">Conditions et confidentialité</a> <a href="nouveautes.html">Nouveautés et à venir</a>   <script>
+document.addEventListener('keydown', function(event) {
+    if (event.ctrlKey && event.altKey && event.key.toLowerCase() === 'd') {
+        window.location.href = 'data.html';
+    }
+});
+</script>
+</footer>
+ </main>
+</body>
+</html>

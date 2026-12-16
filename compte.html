@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101327">
+  <title>Décompte — Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="supabase-client.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="preferences.js" defer></script>
+</head>
+<body data-page="countdown">
+  <header class="topbar"><div class="topbar-main">
+  <a class="brand" href="index.html" aria-label="Studio — accueil"><span class="brand-mark">✦</span><span>STUDIO<span class="brand-light"> / MES OUTILS</span></span></a>
+  <div class="topbar-actions" aria-label="Raccourcis">
+    <a class="icon-link" href="nouveautes.html" aria-label="Nouveautés" title="Nouveautés"><span aria-hidden="true">☆</span></a>
+    <a class="icon-link" href="data.html" aria-label="Installer l'application" title="Installer l'application"><span aria-hidden="true">↓</span></a>
+    <a class="icon-link" href="parametres.html" aria-label="Paramètres" title="Paramètres"><span aria-hidden="true">⚙</span></a>
+    <a class="icon-link profile-link" href="connexion.html" aria-label="Mon compte" title="Mon compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.7-4.1 3.2-6.2 7.5-6.2s6.8 2.1 7.5 6.2"></path></svg></a>
+  </div>
+</div>
+<nav class="main-tabs" aria-label="Navigation principale">
+  <a class="nav-link" href="index.html">Accueil</a>
+  <a class="nav-link active" href="compte.html" aria-current="page">Décompte</a>
+  <a class="nav-link" href="roue.html">Roue</a>
+  <a class="nav-link" href="outils.html">Outils</a>
+</nav></header>
+  <main class="shell page-shell">
+    <a class="back-link" href="index.html">← Retour à l'accueil</a>
+    <div class="page-intro"><div class="eyebrow">TEMPS & ORGANISATION</div><h1>Le temps file.<br><span class="gradient-text">Garde le compte.</span></h1><p>Choisis une date et laisse le décompte faire le reste.</p></div>
+    <section class="panel countdown-panel">
+      <div class="panel-heading"><div><span class="panel-kicker">TON PROCHAIN ÉVÉNEMENT</span><h2>Configurer le décompte</h2></div><span class="status-pill"><i></i> En direct</span></div>
+      <label class="field-label" for="eventName">Nom de l'événement</label>
+      <input id="eventName" class="text-input" type="text" maxlength="60" placeholder="Ex. Vacances d'été">
+      <label class="field-label" for="dateInput">Date et heure</label>
+      <input id="dateInput" class="text-input" type="datetime-local">
+      <div class="button-row"><button class="button primary" id="startCountdown">Lancer le décompte <span>→</span></button><button class="button secondary" id="clearCountdown">Réinitialiser</button></div>
+      <div class="countdown-display" aria-live="polite">
+        <div class="countdown-title" id="countdownTitle">En attente de ta date</div>
+        <div class="time-grid">
+          <div class="time-unit"><strong id="days">—</strong><span>JOURS</span></div>
+          <div class="time-unit"><strong id="hours">—</strong><span>HEURES</span></div>
+          <div class="time-unit"><strong id="minutes">—</strong><span>MINUTES</span></div>
+          <div class="time-unit"><strong id="seconds">—</strong><span>SECONDES</span></div>
+        </div>
+        <div class="countdown-message" id="countdownMessage">Choisis une date future pour commencer.</div>
+      </div>
+    </section>
+    <footer class="footer"><span>STUDIO — MES OUTILS</span><span>Ton décompte reste enregistré sur cet appareil.</span></footer>
+  </main>
+</body>
+</html>

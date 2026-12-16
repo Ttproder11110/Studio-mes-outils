@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101327">
+  <title>Paramètres | Studio Mes Outils</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="preferences.js" defer></script>
+  <script src="settings.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-main">
+  <a class="brand" href="index.html" aria-label="Studio — accueil"><span class="brand-mark">✦</span><span>STUDIO<span class="brand-light"> / MES OUTILS</span></span></a>
+  <div class="topbar-actions" aria-label="Raccourcis">
+    <a class="icon-link" href="nouveautes.html" aria-label="Nouveautés" title="Nouveautés"><span aria-hidden="true">☆</span></a>
+    <a class="icon-link" href="data.html" aria-label="Installer l'application" title="Installer l'application"><span aria-hidden="true">↓</span></a>
+    <a class="icon-link" href="parametres.html" aria-label="Paramètres" title="Paramètres"><span aria-hidden="true">⚙</span></a>
+    <a class="icon-link profile-link" href="connexion.html" aria-label="Mon compte" title="Mon compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.7-4.1 3.2-6.2 7.5-6.2s6.8 2.1 7.5 6.2"></path></svg></a>
+  </div>
+</div>
+<nav class="main-tabs" aria-label="Navigation principale">
+  <a class="nav-link" href="index.html">Accueil</a>
+  <a class="nav-link" href="compte.html">Décompte</a>
+  <a class="nav-link" href="roue.html">Roue</a>
+  <a class="nav-link" href="outils.html">Outils</a>
+</nav></header>
+  <main class="shell settings-page">
+    <section class="settings-intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> PERSONNALISATION</div>
+      <h1>Paramètres<span class="gradient-text">.</span></h1>
+      <p>Personnalise l'apparence de Studio Mes Outils. Tes choix sont enregistrés sur cet appareil et appliqués à toutes les pages du site.</p>
+    </section>
+
+    <section class="settings-section">
+      <h2>Arrière-plan</h2>
+      <p class="settings-help">Choisis l'un des huit fonds d'écran. L'image s'adapte automatiquement à la taille de ton écran.</p>
+      <div class="background-grid" id="backgroundGrid">
+        <button class="background-choice" type="button" data-background="1" aria-pressed="false"><img src="assets/backgrounds/fond-01.webp" alt="Fond turquoise"><span>01 · Turquoise</span></button>
+        <button class="background-choice" type="button" data-background="2" aria-pressed="false"><img src="assets/backgrounds/fond-02.webp" alt="Fond bleu"><span>02 · Bleu glacier</span></button>
+        <button class="background-choice" type="button" data-background="3" aria-pressed="false"><img src="assets/backgrounds/fond-03.webp" alt="Fond vert"><span>03 · Vert nature</span></button>
+        <button class="background-choice" type="button" data-background="4" aria-pressed="false"><img src="assets/backgrounds/fond-04.webp" alt="Fond doré"><span>04 · Doré</span></button>
+        <button class="background-choice" type="button" data-background="5" aria-pressed="false"><img src="assets/backgrounds/fond-05.webp" alt="Fond bordeaux"><span>05 · Bordeaux</span></button>
+        <button class="background-choice" type="button" data-background="6" aria-pressed="false"><img src="assets/backgrounds/fond-06.webp" alt="Fond corail"><span>06 · Corail</span></button>
+        <button class="background-choice" type="button" data-background="7" aria-pressed="false"><img src="assets/backgrounds/fond-07.webp" alt="Paysage de montagne au coucher du soleil"><span>07 · Paysage</span></button>
+        <button class="background-choice" type="button" data-background="8" aria-pressed="false"><img src="assets/backgrounds/fond-08.webp" alt="Fond néon bleu et violet"><span>08 · Néon</span></button>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2>Couleur d'accentuation</h2>
+      <p class="settings-help">Cette couleur est utilisée pour les boutons principaux et les éléments mis en évidence.</p>
+      <div class="accent-grid" id="accentGrid">
+        <button class="accent-choice" style="--swatch:#9078ff" data-accent="#9078ff" aria-label="Violet" aria-pressed="false"></button>
+        <button class="accent-choice" style="--swatch:#3987f6" data-accent="#3987f6" aria-label="Bleu" aria-pressed="false"></button>
+        <button class="accent-choice" style="--swatch:#16b8c8" data-accent="#16b8c8" aria-label="Turquoise" aria-pressed="false"></button>
+        <button class="accent-choice" style="--swatch:#20ad78" data-accent="#20ad78" aria-label="Vert" aria-pressed="false"></button>
+        <button class="accent-choice" style="--swatch:#e59b32" data-accent="#e59b32" aria-label="Orange" aria-pressed="false"></button>
+        <button class="accent-choice" style="--swatch:#e05268" data-accent="#e05268" aria-label="Rouge" aria-pressed="false"></button>
+        <button class="accent-choice" style="--swatch:#e45da9" data-accent="#e45da9" aria-label="Rose" aria-pressed="false"></button>
+      </div>
+      <label class="custom-accent">Choisir une autre couleur <input id="customAccent" type="color" value="#9078ff"></label>
+    </section>
+
+    <section class="settings-section">
+      <h2>Apparence</h2>
+      <p class="settings-help">Choisis le thème qui te convient le mieux.</p>
+      <div class="theme-options">
+        <button class="theme-choice" id="darkTheme" type="button" aria-pressed="false"><span style="font-size:25px">🌙</span><span><strong>Mode sombre</strong><small>Confortable dans la pénombre</small></span></button>
+        <button class="theme-choice" id="lightTheme" type="button" aria-pressed="false"><span style="font-size:25px">☀️</span><span><strong>Mode clair</strong><small>Une interface lumineuse</small></span></button>
+      </div>
+    </section>
+    <div class="settings-actions">
+      <button class="button secondary" id="resetSettings" type="button">Réinitialiser les paramètres</button>
+      <a class="button primary" href="index.html">Terminé <span>✓</span></a>
+    </div>
+    <p class="muted small" id="settingsStatus" role="status" aria-live="polite" style="margin-top:14px">Tes préférences sont enregistrées automatiquement sur cet appareil.</p>
+  </main>
+</body>
+</html>

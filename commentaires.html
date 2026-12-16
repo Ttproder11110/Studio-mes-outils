@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commentaires — Studio Mes Outils</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 35px 16px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #101827, #202b49, #33265c);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      padding: 35px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+    }
+
+    .logo {
+      color: #a9baff;
+      font-size: 13px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      color: #c4cce0;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(10,15,30,0.55);
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #829bff;
+    }
+
+    select option {
+      color: black;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .submit {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(100deg, #5579ff, #895cff);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .submit:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.12);
+    }
+
+    .back {
+      display: block;
+      margin-top: 25px;
+      color: #bdcaff;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .back:hover {
+      text-decoration: underline;
+    }
+
+    .privacy {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #aeb8d0;
+      line-height: 1.5;
+    }
+
+    .hidden-field {
+      display: none;
+    }
+
+    @media(max-width: 500px) {
+      .container {
+        padding: 23px;
+      }
+      h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="logo">STUDIO — MES OUTILS</div>
+
+    <h1>Donner son avis</h1>
+
+    <p class="description">
+      Une idée, une suggestion ou un problème ?
+      Envoie-moi ton commentaire pour aider à améliorer
+      Studio Mes Outils.
+    </p>
+
+    <form
+      name="commentaires-studio"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+    >
+
+      <input type="hidden" name="form-name"
+             value="commentaires-studio">
+
+      <div class="hidden-field">
+        <label>
+          Ne pas remplir :
+          <input name="bot-field">
+        </label>
+      </div>
+
+      <label for="nom">Ton nom ou pseudo</label>
+      <input
+        id="nom"
+        type="text"
+        name="nom"
+        maxlength="60"
+        placeholder="Exemple : Alex"
+        required
+      >
+
+      <label for="email">Adresse e-mail (facultative)</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        placeholder="exemple@email.com"
+      >
+
+      <label for="type">Type de commentaire</label>
+      <select id="type" name="type" required>
+        <option value="">Choisir une catégorie</option>
+        <option value="Suggestion">Suggestion d'amélioration</option>
+        <option value="Bug">Signaler un problème</option>
+        <option value="Avis">Donner un avis</option>
+        <option value="Nouvelle fonctionnalité">
+          Proposer une fonctionnalité
+        </option>
+        <option value="Autre">Autre</option>
+      </select>
+
+      <label for="message">Ton commentaire</label>
+      <textarea
+        id="message"
+        name="message"
+        maxlength="3000"
+        placeholder="Écris ton commentaire ici..."
+        required
+      ></textarea>
+
+      <button class="submit" type="submit">
+        Envoyer mon commentaire
+      </button>
+
+    </form>
+
+    <p class="privacy">
+      Les informations envoyées sont utilisées pour recevoir
+      et traiter les commentaires. Évite d'inclure des
+      informations personnelles sensibles.
+    </p>
+
+    <a class="back" href="index.html">
+      ← Retour à Studio Mes Outils
+    </a>
+
+  </main>
+
+</body>
+</html>

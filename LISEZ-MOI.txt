@@ -1,0 +1,77 @@
+STUDIO MES OUTILS — VERSION AMÉLIORÉE
+
+NOUVEAUTÉS
+- Accueil avec 14 outils présentés sous forme de cartes.
+- Boîte à outils avec 12 cartes ouvrant chacune un outil.
+- Nouveaux outils : liste de tâches, agenda, compteur de texte et lancer de dés.
+- Roue : bouton de modification sur chaque section (nom, informations, couleur et poids).
+- Correction de récupération des notes depuis Supabase : le texte ne doit plus être entouré de guillemets ajoutés par la restauration JSON.
+
+SAUVEGARDE
+- La roue, les notes et le décompte continuent d'utiliser la synchronisation Supabase déjà configurée.
+- Les nouvelles tâches et entrées d'agenda sont conservées localement sur l'appareil.
+- Les mots de passe générés ne sont jamais sauvegardés ni envoyés au Cloud.
+
+PUBLICATION SUR NETLIFY (iPad)
+1. Décompresse ce ZIP dans l'app Fichiers.
+2. Ouvre ton site Netlify et son espace de déploiement manuel (Deploys).
+3. Dépose le dossier du site décompressé, celui qui contient index.html, outils.html, app.js et style.css.
+4. Attends la fin du déploiement puis recharge ton site.
+
+IMPORTANT
+Cette archive a été contrôlée pour la structure des fichiers et la syntaxe JavaScript. La connexion réelle à ton projet Supabase et le rendu dans Safari doivent encore être testés après publication.
+
+
+PERSONNALISATION VISUELLE
+- Les huit arrière-plans sont conservés dans assets/backgrounds/.
+- Les images de fond sont désormais plus visibles.
+- Les cartes, panneaux et sections utilisent un effet verre dépoli plus transparent.
+- La transparence fonctionne en mode sombre et en mode clair.
+
+PAGE data.html
+- Une page « Accès aux données » est incluse.
+- Le lien provisoire https://mettonsite.com est défini dans DATA_ACCESS_URL, en bas de data.html.
+- Remplace cette adresse par celle de ton service. La sécurité réelle doit être assurée par l'authentification et les règles d'accès du service externe.
+
+
+PAGE CONDITIONS MODIFIABLE
+- La page conditions.html affiche les textes publics et contient un panneau Administration.
+- Ouvre conditions-admin-schema.sql, remplace les deux occurrences de REMPLACER_PAR_TON_UUID par ton UUID Supabase, puis exécute le SQL dans Supabase > SQL Editor.
+- Dans conditions-admin.js, remplace aussi ADMIN_USER_ID par ce même UUID. Pour obtenir ton UUID, ouvre Administration, connecte-toi avec ton compte Supabase puis copie l’identifiant affiché.
+- Une fois configuré, seuls les visiteurs peuvent lire les textes ; seul le compte autorisé peut les modifier.
+
+
+NOUVELLE ORGANISATION DES OUTILS
+--------------------------------
+La page outils.html est maintenant le catalogue des 12 outils. Chaque carte ouvre une page HTML indépendante :
+- calculatrice.html
+- chronometre.html
+- aleatoire.html
+- bloc-notes.html
+- convertisseur.html
+- couleurs.html
+- mots-de-passe.html
+- qr-code.html
+- liste-taches.html
+- agenda.html
+- compteur-texte.html
+- des.html
+
+Chaque page contient un lien « Retour aux outils ». Les fonctionnalités partagent le fichier outil-pages.js et le style commun style.css. Les préférences (fond, thème et couleur) restent gérées par preferences.js.
+
+
+PAGES D'INFORMATIONS SÉPARÉES
+-----------------------------
+- conditions.html : conditions d'utilisation et confidentialité.
+- nouveautes.html : nouveautés de la version actuelle et fonctionnalités à venir.
+- Les deux pages chargent les contenus depuis public.site_content dans Supabase.
+- Le panneau Administration de conditions.html permet de modifier les cinq textes (introduction, conditions, confidentialité, nouveautés et à venir).
+- Les deux liens sont ajoutés au pied de page de index.html.
+
+CONFIGURATION SUPABASE POUR LA STRUCTURE EXISTANTE
+--------------------------------------------------
+- Le fichier conditions-admin-schema.sql est la migration adaptée à la table existante dont la colonne id est BOOLEAN.
+- Il ajoute uniquement la colonne intro manquante, conserve les textes existants, configure les règles RLS et crée un enregistrement initial seulement si nécessaire.
+- Exécute ce SQL une seule fois (il est conçu pour pouvoir être relancé sans recréer la table).
+- Le script conditions-admin.js est déjà configuré avec l'UUID administrateur communiqué pour ce projet.
+- Après migration, teste conditions.html en local et connecte-toi au panneau Administration.

@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Installer Studio Mes Outils</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #101827, #182b49);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 7%;
+    border-bottom: 1px solid #ffffff18;
+    background: #101827aa;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.logo span {
+    color: #69aaff;
+}
+
+main {
+    width: 90%;
+    max-width: 950px;
+    margin: auto;
+    padding: 65px 0;
+}
+
+.tag {
+    display: inline-block;
+    background: #3478f633;
+    border: 1px solid #579aff66;
+    color: #8dbaff;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    color: #72aaff;
+}
+
+.description {
+    color: #b6c4d9;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    border-radius: 24px;
+    padding: 30px;
+    backdrop-filter: blur(20px);
+    margin-bottom: 20px;
+}
+
+.app {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.app-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #3988ff, #7955ed);
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+}
+
+.app h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.app p {
+    color: #a9bad1;
+    font-size: 14px;
+}
+
+.downloads {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.download {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    background: #2879f6;
+    padding: 17px;
+    border-radius: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.download:hover {
+    background: #4891ff;
+    transform: translateY(-2px);
+}
+
+.download.secondary {
+    background: #ffffff14;
+    border: 1px solid #ffffff25;
+}
+
+.download.secondary:hover {
+    background: #ffffff25;
+}
+
+.info {
+    color: #9fb0c6;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8293aa;
+    font-size: 13px;
+    border-top: 1px solid #ffffff15;
+}
+
+footer a {
+    color: #80b4ff;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">STUDIO <span>— MES OUTILS</span></div>
+</header>
+
+<main>
+
+    <div class="tag">✦ ESPACE INSTALLATION OFFICIEL</div>
+
+    <h1>Vos outils.<br><span>Partout avec vous.</span></h1>
+
+    <p class="description">
+        Retrouvez Studio Mes Outils sous forme de logiciel.
+        Téléchargez et installez votre application pour profiter
+        de vos outils dans une expérience dédiée.
+    </p>
+
+    <section class="card">
+
+        <div class="app">
+            <div class="app-icon">✦</div>
+
+            <div>
+                <h2>Studio Mes Outils</h2>
+                <p>Votre espace multifonction</p>
+            </div>
+        </div>
+
+        <div class="downloads">
+
+            <a class="download"
+               href="telechargements/Studio-Mes-Outils-Setup.exe"
+               download>
+                ↓ Installer sur Windows
+            </a>
+
+            <a class="download secondary"
+               href="telechargements/Studio-Mes-Outils.apk"
+               download>
+                ↓ Télécharger pour Android
+            </a>
+
+        </div>
+
+        <p class="info">
+            Windows : fichier d'installation EXE.<br>
+            Android : fichier d'installation APK.<br>
+            Les fichiers doivent être placés dans le dossier
+            telechargements de votre site.
+        </p>
+
+    </section>
+
+    <section class="card">
+        <h2>Comment installer ?</h2>
+        <p class="info">
+            <strong>Windows :</strong> téléchargez le fichier EXE,
+            ouvrez-le et suivez les instructions d'installation.
+            <br><br>
+            <strong>Android :</strong> téléchargez le fichier APK,
+            ouvrez-le puis autorisez son installation si nécessaire.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    STUDIO — MES OUTILS ·
+    <a href="index.html">Retour au site</a>
+</footer>
+
+</body>
+</html>

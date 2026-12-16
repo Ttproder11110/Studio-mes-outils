@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101327">
+  <meta name="description" content="Consulte les conditions d'utilisation et la politique de confidentialité de Studio Mes Outils.">
+  <title>Conditions et confidentialité — Studio Mes Outils</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .info-shell{width:min(980px,90%);margin:46px auto 76px}
+    .info-hero{padding:42px 0 26px;max-width:760px}
+    .info-hero h1{font:800 clamp(32px,5vw,48px) Manrope,sans-serif;letter-spacing:-1.5px;margin:12px 0}
+    .info-hero p{color:var(--muted);line-height:1.75;max-width:700px}
+    .info-card,.admin-card{background:rgba(25,29,54,.43);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);margin:16px 0;box-shadow:0 18px 55px #00000012}
+    .info-card h2,.admin-card h2{font:750 22px Manrope,sans-serif;margin:0 0 12px}
+    .info-card p,.info-copy{white-space:pre-wrap;line-height:1.85;color:var(--text);opacity:.92;margin:0}
+    .info-card .section-kicker{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--muted);margin-bottom:10px}
+    .info-actions,.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+    .info-btn,.admin-toggle,.primary-btn,.secondary-btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;font:700 13px 'DM Sans',sans-serif;text-decoration:none}
+    .info-btn,.admin-toggle,.primary-btn{background:var(--accent,#8067f2);color:white}
+    .secondary-btn{background:rgba(255,255,255,.10);color:inherit;border:1px solid var(--line)}
+    .admin-card{margin-top:24px;scroll-margin-top:100px}
+    .admin-card[hidden]{display:none}
+    .admin-intro{color:var(--muted);line-height:1.6}
+    .admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+    .admin-field{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;color:var(--muted)}
+    .admin-field.full{grid-column:1/-1}
+    .admin-field textarea,.admin-auth input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;padding:12px;background:rgba(0,0,0,.17);color:var(--text);font:500 13px 'DM Sans',sans-serif;line-height:1.6}
+    .admin-field textarea{min-height:145px;resize:vertical}
+    .admin-auth{display:grid;gap:12px;max-width:430px;margin-top:16px}
+    .admin-auth label{display:grid;gap:7px;font-size:12px;font-weight:700;color:var(--muted)}
+    .setup-note{padding:14px;border:1px solid rgba(255,190,70,.25);border-radius:13px;background:rgba(255,190,70,.09);margin:14px 0;line-height:1.65}
+    .setup-note code{overflow-wrap:anywhere}
+    .admin-status{font-size:12px;color:var(--muted);white-space:pre-wrap;line-height:1.6;margin:14px 0 0}
+    .inline-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .inline-links a{color:var(--accent);font-weight:700;font-size:13px}
+    .load-status{font-size:12px;color:var(--muted);min-height:18px;margin-top:12px}
+    @media(max-width:650px){.info-shell{width:92%;margin-top:20px}.admin-grid{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.info-hero{padding-top:30px}.info-card{padding:21px}}
+    html[data-theme="light"] .info-card,html[data-theme="light"] .admin-card{background:rgba(255,255,255,.78);color:#172033}
+    html[data-theme="light"] .admin-field textarea,html[data-theme="light"] .admin-auth input{background:#fff;color:#172033}
+  </style>
+  <script src="preferences.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="conditions-admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-main">
+  <a class="brand" href="index.html" aria-label="Studio — accueil"><span class="brand-mark">✦</span><span>STUDIO<span class="brand-light"> / MES OUTILS</span></span></a>
+  <div class="topbar-actions" aria-label="Raccourcis">
+    <a class="icon-link" href="nouveautes.html" aria-label="Nouveautés" title="Nouveautés"><span aria-hidden="true">☆</span></a>
+    <a class="icon-link" href="data.html" aria-label="Installer l'application" title="Installer l'application"><span aria-hidden="true">↓</span></a>
+    <a class="icon-link" href="parametres.html" aria-label="Paramètres" title="Paramètres"><span aria-hidden="true">⚙</span></a>
+    <a class="icon-link profile-link" href="connexion.html" aria-label="Mon compte" title="Mon compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.7-4.1 3.2-6.2 7.5-6.2s6.8 2.1 7.5 6.2"></path></svg></a>
+  </div>
+</div>
+<nav class="main-tabs" aria-label="Navigation principale">
+  <a class="nav-link" href="index.html">Accueil</a>
+  <a class="nav-link" href="compte.html">Décompte</a>
+  <a class="nav-link" href="roue.html">Roue</a>
+  <a class="nav-link" href="outils.html">Outils</a>
+</nav></header>
+
+  <main class="info-shell">
+    <section class="info-hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> INFORMATIONS DU SITE</div>
+      <h1>Conditions <span class="gradient-text">& confidentialité.</span></h1>
+      <p id="pageIntro">Retrouve ici les règles d'utilisation de Studio Mes Outils et les informations concernant tes données.</p>
+      <div class="inline-links"><a href="nouveautes.html">Voir les nouveautés et les prochaines fonctionnalités →</a></div>
+      <p class="load-status" id="publicStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <article class="info-card">
+      <div class="section-kicker">01 / UTILISATION</div>
+      <h2>Conditions d'utilisation</h2>
+      <p class="info-copy" id="publicConditions">Bienvenue sur Studio Mes Outils. Utilise les outils du site de manière responsable et vérifie les résultats importants avant de t'y fier.</p>
+    </article>
+
+    <article class="info-card">
+      <div class="section-kicker">02 / DONNÉES PERSONNELLES</div>
+      <h2>Confidentialité</h2>
+      <p class="info-copy" id="publicPrivacy">Les informations que tu enregistres dans les outils peuvent être stockées dans ton navigateur. Si tu utilises la synchronisation, certaines données sont enregistrées dans le projet Supabase associé au site et liées à ton compte.</p>
+    </article>
+
+    <div class="info-actions">
+      <a class="info-btn" href="index.html">← Retour à l'accueil</a>
+      <a class="info-btn" href="nouveautes.html">Découvrir les nouveautés →</a>
+      <button class="secondary-btn" id="toggleAdmin" type="button" aria-expanded="false" aria-controls="adminPanel">Administration</button>
+    </div>
+
+    <section class="admin-card" id="adminPanel" hidden>
+      <div class="eyebrow">ESPACE RÉSERVÉ</div>
+      <h2 id="administration">Administration du contenu</h2>
+      <p class="admin-intro">Connecte-toi avec le compte Supabase autorisé pour modifier les deux pages d'informations. Les changements sont publiés après l'enregistrement.</p>
+      <div id="loginArea">
+        <form class="admin-auth" id="adminLogin">
+          <label>Adresse e-mail<input id="adminEmail" type="email" autocomplete="username" required></label>
+          <label>Mot de passe<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+          <button class="primary-btn" type="submit">Se connecter</button>
+        </form>
+      </div>
+      <div id="editorArea" hidden>
+        <p>Connecté : <strong id="adminIdentity"></strong></p>
+        <div class="admin-grid">
+          <label class="admin-field full">Introduction partagée aux deux pages<textarea id="editIntro"></textarea></label>
+          <label class="admin-field">Conditions d'utilisation<textarea id="editConditions"></textarea></label>
+          <label class="admin-field">Confidentialité<textarea id="editPrivacy"></textarea></label>
+          <label class="admin-field">Nouveautés de la version actuelle<textarea id="editNews"></textarea></label>
+          <label class="admin-field">Fonctionnalités à venir<textarea id="editUpcoming"></textarea></label>
+        </div>
+        <div class="admin-actions">
+          <button class="primary-btn" id="saveContent" type="button">Enregistrer les modifications</button>
+          <button class="secondary-btn" id="logoutAdmin" type="button">Se déconnecter</button>
+        </div>
+      </div>
+      <div class="setup-note" id="setupArea" hidden>
+        <strong>Ce compte n'est pas autorisé</strong>
+        <p>Le compte est connecté, mais son identifiant ne correspond pas au compte administrateur configuré. Identifiant de ce compte :</p>
+        <p><code id="adminUserId"></code></p>
+        <button class="secondary-btn" id="copyAdminId" type="button">Copier mon identifiant</button>
+      </div>
+      <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer"><span>© 2026 STUDIO — MES OUTILS</span><a href="nouveautes.html">Nouveautés et à venir</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101327">
+  <meta name="description" content="Crée des palettes et copie les codes HEX. — Studio Mes Outils.">
+  <title>Générateur de couleurs — Studio Mes Outils</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="preferences.js" defer></script>
+  <script src="outil-pages.js" defer></script>
+</head>
+<body data-page="tool-couleurs">
+<header class="topbar"><div class="topbar-main">
+  <a class="brand" href="index.html" aria-label="Studio — accueil"><span class="brand-mark">✦</span><span>STUDIO<span class="brand-light"> / MES OUTILS</span></span></a>
+  <div class="topbar-actions" aria-label="Raccourcis">
+    <a class="icon-link" href="nouveautes.html" aria-label="Nouveautés" title="Nouveautés"><span aria-hidden="true">☆</span></a>
+    <a class="icon-link" href="data.html" aria-label="Installer l'application" title="Installer l'application"><span aria-hidden="true">↓</span></a>
+    <a class="icon-link" href="parametres.html" aria-label="Paramètres" title="Paramètres"><span aria-hidden="true">⚙</span></a>
+    <a class="icon-link profile-link" href="connexion.html" aria-label="Mon compte" title="Mon compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.7-4.1 3.2-6.2 7.5-6.2s6.8 2.1 7.5 6.2"></path></svg></a>
+  </div>
+</div>
+<nav class="main-tabs" aria-label="Navigation principale">
+  <a class="nav-link" href="index.html">Accueil</a>
+  <a class="nav-link" href="compte.html">Décompte</a>
+  <a class="nav-link" href="roue.html">Roue</a>
+  <a class="nav-link active" href="outils.html" aria-current="page">Outils</a>
+</nav></header>
+  <main class="shell page-shell tool-page-shell">
+    <a class="tool-back-link" href="outils.html">← Retour aux outils</a>
+    <section class="tool-page-intro">
+      <div class="tool-page-icon" aria-hidden="true">◉</div>
+      <div class="tool-page-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> CRÉATION VISUELLE</div>
+        <h1>Générateur de couleurs</h1>
+        <p>Crée des palettes et copie les codes HEX.</p>
+      </div>
+      <span class="tool-page-category">CRÉATION</span>
+    </section>
+    <section class="tool-panel panel active" id="couleurs"><div class="panel-heading"><div><span class="panel-kicker">CRÉATION VISUELLE</span><h2>Générateur de couleurs</h2></div><button class="button secondary" id="newPalette">Nouvelle palette</button></div><div class="palette" id="palette"></div><p class="helper-text">Appuie sur une couleur pour copier son code HEX.</p></section>
+    <footer class="footer"><span>STUDIO — MES OUTILS</span><span>Un outil à la fois, simplement.</span></footer>
+  </main>
+</body>
+</html>

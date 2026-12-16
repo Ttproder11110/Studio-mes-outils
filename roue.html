@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101327">
+  <title>Roue de la fortune — Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="supabase-client.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="preferences.js" defer></script>
+</head>
+<body data-page="wheel">
+  <header class="topbar"><div class="topbar-main">
+  <a class="brand" href="index.html" aria-label="Studio — accueil"><span class="brand-mark">✦</span><span>STUDIO<span class="brand-light"> / MES OUTILS</span></span></a>
+  <div class="topbar-actions" aria-label="Raccourcis">
+    <a class="icon-link" href="nouveautes.html" aria-label="Nouveautés" title="Nouveautés"><span aria-hidden="true">☆</span></a>
+    <a class="icon-link" href="data.html" aria-label="Installer l'application" title="Installer l'application"><span aria-hidden="true">↓</span></a>
+    <a class="icon-link" href="parametres.html" aria-label="Paramètres" title="Paramètres"><span aria-hidden="true">⚙</span></a>
+    <a class="icon-link profile-link" href="connexion.html" aria-label="Mon compte" title="Mon compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.7-4.1 3.2-6.2 7.5-6.2s6.8 2.1 7.5 6.2"></path></svg></a>
+  </div>
+</div>
+<nav class="main-tabs" aria-label="Navigation principale">
+  <a class="nav-link" href="index.html">Accueil</a>
+  <a class="nav-link" href="compte.html">Décompte</a>
+  <a class="nav-link active" href="roue.html" aria-current="page">Roue</a>
+  <a class="nav-link" href="outils.html">Outils</a>
+</nav></header>
+  <main class="shell page-shell">
+    <a class="back-link" href="index.html">← Retour à l'accueil</a>
+    <div class="page-intro"><div class="eyebrow">HASARD & DÉCISIONS</div><h1>À toi de jouer.<br><span class="gradient-text">Que le sort décide.</span></h1><p>Personnalise les options, ajuste leurs chances et lance la roue.</p></div>
+    <div class="wheel-layout">
+      <section class="panel wheel-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">TIRAGE AU SORT</span><h2>La roue</h2></div><span class="status-pill"><i></i> Prête à tourner</span></div>
+        <div class="wheel-stage">
+          <div class="pointer"></div>
+          <canvas id="wheel" width="600" height="600" aria-label="Roue de tirage au sort"></canvas>
+          <div class="wheel-center">✦</div>
+        </div>
+        <button class="button primary spin-button" id="spinButton">Lancer la roue <span>✦</span></button>
+        <div class="winner-box" aria-live="polite"><span class="winner-label">RÉSULTAT</span><strong id="winner">En attente du tirage…</strong></div>
+      </section>
+      <aside class="panel editor-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">PERSONNALISATION</span><h2>Les options</h2></div><span class="count-pill" id="optionCount">3 choix</span></div>
+        <form id="optionForm" class="option-form">
+          <label class="field-label" for="optionName">Nom de l'option</label>
+          <input id="optionName" class="text-input" type="text" maxlength="28" placeholder="Ex. Pizza" required>
+          <label class="field-label" for="optionInfo">Informations complémentaires (facultatif)</label>
+          <input id="optionInfo" class="text-input" type="text" maxlength="100" placeholder="Ex. Restaurant italien préféré">
+          <div class="form-inline">
+            <div class="color-field"><label class="field-label" for="optionColor">Couleur</label><input id="optionColor" type="color" value="#8067f2"></div>
+            <div class="weight-field"><label class="field-label" for="optionWeight">Poids / chances</label><input id="optionWeight" class="text-input" type="number" min="1" max="1000" value="1" required></div>
+          </div>
+          <div class="button-row wheel-form-actions"><button class="button secondary add-button" id="saveOptionButton" type="submit">＋ Ajouter une option</button><button class="button ghost" id="cancelOptionEdit" type="button" hidden>Annuler</button></div>
+          <p class="helper-text" id="optionEditStatus" aria-live="polite">Tu peux modifier une option déjà ajoutée avec le bouton ✎.</p>
+        </form>
+        <div class="list-heading"><span>LISTE DES CHOIX</span><button id="resetOptions" class="subtle-button" type="button">Restaurer</button></div>
+        <ul id="optionList" class="option-list"></ul>
+        <p class="helper-text">Plus le poids est élevé, plus l'option a de chances d'être tirée. Utilise ✎ pour modifier le nom, les informations, la couleur ou le poids d'une option déjà créée. Les changements sont sauvegardés automatiquement.</p>
+      </aside>
+    </div>
+    <footer class="footer"><span>STUDIO — MES OUTILS</span><span>Le résultat correspond toujours au segment indiqué.</span></footer>
+  </main>
+</body>
+</html>
